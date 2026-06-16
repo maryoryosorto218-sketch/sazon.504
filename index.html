@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sazón 504 - Menú Completo</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f6f6;
+}
+
+header {
+    background: linear-gradient(135deg, #8b0000, #ff4d00);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.hero {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.section {
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.section h2 {
+    color: #8b0000;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.price {
+    color: green;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+    border: none;
+    border-radius: 10px;
+    background: #8b0000;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff4d00;
+}
+
+/* CARRITO */
+.cart {
+    position: fixed;
+    right: 15px;
+    top: 110px;
+    width: 260px;
+    background: white;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.remove {
+    color: red;
+    cursor: pointer;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ Sazón 504</h1>
+    <p>Menú hondureño ultra completo 🇭🇳</p>
+</header>
+
+<div class="hero">
+    <h2>Sabor auténtico de Honduras</h2>
+</div>
+
+<!-- CARRITO -->
+<div class="cart">
+    <h3>🛒 Carrito</h3>
+    <ul id="list"></ul>
+    <p class="total">Total: L. <span id="total">0</span></p>
+</div>
+
+<!-- COMIDAS -->
+<section class="section">
+<h2>🍛 Comidas Típicas</h2>
+<div class="menu">
+
+<div class="card"><h3>Baleadas</h3><p class="price">L. 25</p><button onclick="add('Baleadas',25)">Agregar</button></div>
+<div class="card"><h3>Baleadas con Pollo</h3><p class="price">L. 45</p><button onclick="add('Baleadas con Pollo',45)">Agregar</button></div>
+<div class="card"><h3>Carne Asada</h3><p class="price">L. 140</p><button onclick="add('Carne Asada',140)">Agregar</button></div>
+<div class="card"><h3>Pollo con Tajadas</h3><p class="price">L. 120</p><button onclick="add('Pollo con Tajadas',120)">Agregar</button></div>
+<div class="card"><h3>Sopa de Caracol</h3><p class="price">L. 160</p><button onclick="add('Sopa de Caracol',160)">Agregar</button></div>
+<div class="card"><h3>Sopa de Res</h3><p class="price">L. 130</p><button onclick="add('Sopa de Res',130)">Agregar</button></div>
+<div class="card"><h3>Sopa de Frijoles</h3><p class="price">L. 90</p><button onclick="add('Sopa de Frijoles',90)">Agregar</button></div>
+<div class="card"><h3>Yuca con Chicharrón</h3><p class="price">L. 95</p><button onclick="add('Yuca con Chicharrón',95)">Agregar</button></div>
+<div class="card"><h3>Montucas</h3><p class="price">L. 40</p><button onclick="add('Montucas',40)">Agregar</button></div>
+<div class="card"><h3>Tamales</h3><p class="price">L. 35</p><button onclick="add('Tamales',35)">Agregar</button></div>
+<div class="card"><h3>Nacatamales</h3><p class="price">L. 60</p><button onclick="add('Nacatamales',60)">Agregar</button></div>
+
+</div>
+</section>
+
+<!-- ANTOJITOS -->
+<section class="section">
+<h2>🌮 Antojitos</h2>
+<div class="menu">
+
+<div class="card"><h3>Enchiladas</h3><p class="price">L. 35</p><button onclick="add('Enchiladas',35)">Agregar</button></div>
+<div class="card"><h3>Tacos Hondureños</h3><p class="price">L. 60</p><button onclick="add('Tacos Hondureños',60)">Agregar</button></div>
+<div class="card"><h3>Pastelitos de Carne</h3><p class="price">L. 25</p><button onclick="add('Pastelitos',25)">Agregar</button></div>
+<div class="card"><h3>Tostones</h3><p class="price">L. 45</p><button onclick="add('Tostones',45)">Agregar</button></div>
+<div class="card"><h3>Empanadas</h3><p class="price">L. 20</p><button onclick="add('Empanadas',20)">Agregar</button></div>
+<div class="card"><h3>Yuca Frita</h3><p class="price">L. 30</p><button onclick="add('Yuca Frita',30)">Agregar</button></div>
+
+</div>
+</section>
+
+<!-- MARISCOS -->
+<section class="section">
+<h2>🐟 Mariscos</h2>
+<div class="menu">
+
+<div class="card"><h3>Camarones al Ajillo</h3><p class="price">L. 180</p><button onclick="add('Camarones',180)">Agregar</button></div>
+<div class="card"><h3>Pescado Frito</h3><p class="price">L. 150</p><button onclick="add('Pescado Frito',150)">Agregar</button></div>
+<div class="card"><h3>Ceviche</h3><p class="price">L. 130</p><button onclick="add('Ceviche',130)">Agregar</button></div>
+<div class="card"><h3>Sopa de Mariscos</h3><p class="price">L. 200</p><button onclick="add('Sopa de Mariscos',200)">Agregar</button></div>
+
+</div>
+</section>
+
+<!-- BEBIDAS -->
+<section class="section">
+<h2>🥤 Bebidas</h2>
+<div class="menu">
+
+<div class="card"><h3>Horchata</h3><p class="price">L. 30</p><button onclick="add('Horchata',30)">Agregar</button></div>
+<div class="card"><h3>Jugo Natural</h3><p class="price">L. 35</p><button onclick="add('Jugo Natural',35)">Agregar</button></div>
+<div class="card"><h3>Refresco</h3><p class="price">L. 25</p><button onclick="add('Refresco',25)">Agregar</button></div>
+<div class="card"><h3>Café Hondureño</h3><p class="price">L. 20</p><button onclick="add('Café',20)">Agregar</button></div>
+<div class="card"><h3>Batidos</h3><p class="price">L. 40</p><button onclick="add('Batidos',40)">Agregar</button></div>
+
+</div>
+</section>
+
+<!-- POSTRES -->
+<section class="section">
+<h2>🍰 Postres</h2>
+<div class="menu">
+
+<div class="card"><h3>Tres Leches</h3><p class="price">L. 50</p><button onclick="add('Tres Leches',50)">Agregar</button></div>
+<div class="card"><h3>Arroz con Leche</h3><p class="price">L. 35</p><button onclick="add('Arroz con Leche',35)">Agregar</button></div>
+<div class="card"><h3>Rosquillas</h3><p class="price">L. 20</p><button onclick="add('Rosquillas',20)">Agregar</button></div>
+<div class="card"><h3>Buñuelos</h3><p class="price">L. 30</p><button onclick="add('Buñuelos',30)">Agregar</button></div>
+
+</div>
+</section>
+
+<footer>
+© 2026 Sazón 504 - Menú Premium Hondureño
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function add(name, price){
+    cart.push({name, price});
+    total += price;
+    render();
+}
+
+function removeItem(i){
+    total -= cart[i].price;
+    cart.splice(i,1);
+    render();
+}
+
+function render(){
+    let list = document.getElementById("list");
+    list.innerHTML = "";
+
+    cart.forEach((item,i)=>{
+        list.innerHTML += `
+        <li>
+            ${item.name} - L.${item.price}
+            <span class="remove" onclick="removeItem(${i})">❌</span>
+        </li>`;
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+</script>
+
+</body>
+</html>
